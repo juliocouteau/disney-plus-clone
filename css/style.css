@@ -1,0 +1,470 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+
+
+
+/* --- Variáveis e Reset --- */
+:root {
+    --color-bg: #040714; /* Azul muito escuro do fundo */
+    --color-text: #f9f9f9;
+    --color-blue-btn: #0063e5;
+    --color-blue-btn-hover: #0072f5;
+    --font-primary: 'Roboto', sans-serif; /* Atualizado */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+/* --- BLOCO: BUTTON (Reutilizável) --- */
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Modificadores de Botão */
+.button--primary {
+    background-color: var(--color-blue-btn);
+    color: white;
+}
+
+.button--outline {
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+    margin-left: 10px;
+}
+
+.button--large {
+    padding: 18px 40px;
+    font-size: 18px;
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+.button--blue {
+    background-color: var(--color-blue-btn);
+    color: white;
+}
+
+.button:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+/* --- BLOCO: HEADER --- */
+.header {
+    position: fixed; /* Fica fixo no topo ao rolar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: transparent; /* Começa transparente */
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 36px;
+}
+
+.header__container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__logo {
+    width: 80px;
+    object-fit: contain;
+}
+
+/* --- BLOCO: HERO --- */
+.hero {
+    /* Background placeholder - substitua pela URL da imagem real se tiver */
+    background-image: url('https://cnbl-cdn.bamgrid.com/assets/c5dd907380f3394625d97e205139a061405b5c777422a59f138944583155d617/original');
+    background-size: cover;
+    background-position: center top;
+    height: 100vh; /* Ocupa a altura inteira da tela */
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: flex-start; /* Alinha à esquerda (ou center se preferir) */
+    padding: 0 5%;
+    position: relative;
+}
+
+/* Overlay para escurecer o fundo e ler o texto melhor */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle, transparent 20%, #040714 90%);
+}
+
+.hero__content {
+    position: relative;
+    z-index: 1; /* Fica acima do overlay */
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinha itens à esquerda */
+    margin-top: 50px;
+}
+
+.hero__logo {
+    width: 180px;
+    margin-bottom: 20px;
+}
+
+.hero__title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.hero__price {
+    font-size: 1.2rem;
+    color: #c0c0c0;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.hero__cta-group {
+    width: 100%;
+}
+
+/* --- BLOCO: SHOWS --- */
+.shows {
+    padding: 40px 5%;
+    background-color: var(--color-bg); /* Garante que o fundo continua escuro */
+}
+
+.shows__container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.shows__list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 colunas de tamanho igual */
+    gap: 24px; /* Espaço entre os cards */
+    list-style: none;
+}
+
+.shows__item {
+    background: linear-gradient(to bottom, #3a3c4a, #242632); /* Degradê sutil no card */
+    border-radius: 10px;
+    border: 3px solid rgba(249, 249, 249, 0.1); /* Borda quase invisível */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    
+    /* Centralizar a imagem dentro do card */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    aspect-ratio: 16 / 9; /* Mantém o formato retangular wide */
+}
+
+.shows__image {
+    width: 100%;
+    max-width: 100px; /* Limita o tamanho do logo */
+    object-fit: contain;
+}
+
+/* Efeito de Hover (Modificador de estado) */
+.shows__item:hover {
+    transform: scale(1.05); /* Aumenta um pouco */
+    border-color: #f9f9f9; /* Borda branca brilhante */
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Responsividade para telas menores (Tablets e Celulares) */
+@media (max-width: 768px) {
+    .shows__list {
+        grid-template-columns: 1fr; /* 1 coluna no celular (empilhado) */
+        gap: 16px;
+    }
+    
+    /* Opcional: Se quiser 2 colunas em tablet */
+    /* grid-template-columns: repeat(2, 1fr); */
+}
+
+/* --- BLOCO: PLANS --- */
+.plans {
+    padding: 80px 5%;
+    background-color: var(--color-bg);
+}
+
+.plans__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.plans__title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.plans__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 32px;
+    list-style: none;
+}
+
+.plans__card {
+    background-color: #1a1d29; /* Um pouco mais claro que o fundo */
+    border-radius: 12px;
+    padding: 30px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 300px;
+    transition: transform 0.3s ease;
+}
+
+.plans__card:hover {
+    transform: translateY(-10px); /* Efeito de flutuar ao passar o mouse */
+}
+
+.plans__name {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.plans__price {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.plans__description {
+    color: #c0c0c0;
+    margin-bottom: 30px;
+    line-height: 1.5;
+    flex-grow: 1; /* Empurra o botão para baixo para alinharem */
+}
+
+/* Responsividade Planos */
+@media (max-width: 768px) {
+    .plans__list {
+        grid-template-columns: 1fr; /* Empilha no celular */
+    }
+}
+
+/* --- BLOCO: IMAGE-TEXT --- */
+.image-text {
+    padding: 80px 5%;
+    background-color: var(--color-bg);
+}
+
+.image-text__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide a tela em 2: Imagem | Texto */
+    align-items: center; /* Centraliza verticalmente */
+    gap: 40px;
+}
+
+.image-text__img {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+}
+
+.image-text__title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.image-text__description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #c0c0c0;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .image-text__container {
+        grid-template-columns: 1fr; /* Empilha */
+        text-align: center;
+    }
+
+    .image-text__content {
+        order: -1; /* Coloca o texto EM CIMA da imagem no celular, se desejar */
+    }
+}
+
+/* --- BLOCO: DEVICES --- */
+.devices {
+    padding: 80px 5%;
+    background-color: var(--color-bg);
+    text-align: center;
+}
+
+.devices__title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.devices__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas */
+    gap: 20px;
+    list-style: none;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.devices__image {
+    width: 100%;
+    max-width: 120px; /* Tamanho do ícone */
+    margin-bottom: 20px;
+}
+
+.devices__name {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.devices__sublist {
+    list-style: none;
+    color: #c0c0c0;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .devices__list {
+        grid-template-columns: repeat(2, 1fr); /* 2 colunas no tablet */
+    }
+}
+
+@media (max-width: 480px) {
+    .devices__list {
+        grid-template-columns: 1fr; /* 1 coluna no celular */
+    }
+}
+
+/* --- BLOCO: FAQ --- */
+.faq {
+    padding: 80px 5%;
+    background-color: var(--color-bg);
+}
+
+.faq__container {
+    max-width: 800px; /* FAQ geralmente é mais estreito para leitura */
+    margin: 0 auto;
+}
+
+.faq__title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+}
+
+.faq__list {
+    list-style: none;
+}
+
+.faq__item {
+    margin-bottom: 16px;
+    background-color: #13151d; /* Fundo escuro para a pergunta */
+    border-radius: 4px;
+}
+
+.faq__question {
+    padding: 24px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none; /* Remove a setinha padrão feia */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Adicionando um "+" customizado com CSS */
+.faq__question::after {
+    content: '+';
+    font-size: 1.5rem;
+    transition: transform 0.2s;
+}
+
+/* Quando estiver aberto, gira o "+" */
+.faq__details[open] .faq__question::after {
+    transform: rotate(45deg); /* Vira um "x" */
+}
+
+.faq__answer {
+    padding: 0 24px 24px 24px;
+    line-height: 1.6;
+    color: #c0c0c0;
+}
+
+
+/* --- BLOCO: FOOTER --- */
+.footer {
+    padding: 40px 5%;
+    background-color: #000; /* Fundo preto puro */
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+.footer__container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer__logo {
+    width: 80px;
+    margin-bottom: 20px;
+}
+
+.footer__links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.footer__link {
+    color: #c0c0c0;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer__link:hover {
+    color: white;
+}
+
+.footer__copy {
+    color: #757575;
+}
